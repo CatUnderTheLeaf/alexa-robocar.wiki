@@ -1,7 +1,11 @@
 ## Wiki links
    - [Building robocar and software setup](https://github.com/CatUnderTheLeaf/alexa-robocar/wiki/Building-robocar-and-software-setup)
+   - [Architecture](https://github.com/CatUnderTheLeaf/alexa-robocar/wiki/Architecture)
    - [Unicycle and differential drive dynamics](https://github.com/CatUnderTheLeaf/alexa-robocar/wiki/Unicycle-and-differential-drive-dynamics)
    - [Odometry](https://github.com/CatUnderTheLeaf/alexa-robocar/wiki/Odometry)
-   - PID Controller
-   - FSM
-   - Architecture
+   - [FSM](https://github.com/CatUnderTheLeaf/alexa-robocar/wiki/FSM)
+   - [PID Controller](https://github.com/CatUnderTheLeaf/alexa-robocar/wiki/PID-Controller)
+      - [GoToGoal Controller](https://github.com/CatUnderTheLeaf/alexa-robocar/wiki/GoToGoal-Controller)
+      - [AvoidObstacles Controller](https://github.com/CatUnderTheLeaf/alexa-robocar/wiki/AvoidObstacles-Controller)
+      - [Blended (GoToGoal + AvoidObstacles) Controller](https://github.com/CatUnderTheLeaf/alexa-robocar/wiki/Blending-Controller-(GTG-and-AO))
+      - [FollowWall Controller](https://github.com/CatUnderTheLeaf/alexa-robocar/wiki/FollowWall-Controller) cw and ccw
