@@ -16,4 +16,5 @@
    sudo apt-get install python-numpy
    ```
 3. For development you can use [Visual Studio Code](https://code.visualstudio.com/download) with extension [ev3dev Browser](https://github.com/ev3dev/vscode-ev3dev-browser)
-4. Download and send files from this repository to the device 
+4. Download and send files from this repository to the device
+5. For more convenient development I would also recommend locally install [python-ev3dev library](https://python-ev3dev.readthedocs.io/en/ev3dev-stretch/index.html) 
