@@ -1,0 +1,9 @@
+The robot will drive at a constant linear velocity v, but it is up to the PID regulator to steer the robot to the goal, i.e compute the correct angular velocity ω.
+1. Calculate the the heading angle for the robot. Let u be the vector from the robot located at (x,y) to the goal located at (x_g,y_g) in the world reference frame, then theta_g is the angle u makes with the x-axis (positive theta_g is in the counterclockwise direction). Use the x and y components of u and the math.atan2 function to compute theta_g. theta_g has to be returned from the get_heading_angle method, to be used in execute.
+
+2. Calculate the error between the obtained and the current heading angle of the robot in execute. Make sure to keep the error between [-π, π].
+
+3. Calculate the proportional, integral, and derivative terms for the PID regulator that steers the robot to the goal.
+   - The proportional term e_P. It is simply the current error e_k. e_P is multiplied by the proportional gain self.kp when computing w.
+   - The integral term e_I. The integral needs to be approximated in discrete time using the total accumulated error self.E_k, the current error e_k, and the time step dt. e_I is multiplied by the integral gain self.ki when computing w, and is also saved as self.E_k for the next time step.
+   - The derivative term e_D. The derivative needs to be approximated in discrete time using the current error e_k, the previous error self.e_k_1, and the the time step dt. e_D is multiplied by the derivative gain self.kd when computing w, and the current error e_k is saved as the previous error self.e_k_1 for the next time step.
