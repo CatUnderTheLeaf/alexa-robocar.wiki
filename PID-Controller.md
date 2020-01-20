@@ -1,9 +1,9 @@
 The robot will drive at a constant linear velocity _v_, but it is up to the PID regulator to steer the robot to the goal, i.e compute the correct angular velocity _ω_.
-1. Calculate the heading angle for the robot. Let _u_ be the vector from the robot located at _(x,y)_ to the goal located at _(x_g,y_g)_ in the world reference frame, then _theta_g_ is the angle _u_ makes with the _x_-axis (positive _theta_g _is in the counterclockwise direction). Use the _x_ and _y_ components of _u_ and the `math.atan2` function to compute _theta_g_. _theta_g _has to be returned from the `get_heading_angle` method, to be used in `execute`.
+1. Calculate the heading angle for the robot. Let _u_ be the vector from the robot located at _(x,y)_ to the goal located at _(x_g,y_g)_ in the world reference frame, then _theta_g_ is the angle _u_ makes with the _x_-axis (positive _theta_g_ is in the counterclockwise direction). _theta_g_ has to be returned from the `get_heading_angle` method, to be used in `execute`.
 
 2. Calculate the error between the obtained and the current heading angle of the robot in `execute`. Make sure to keep the error between _[-π, π]_.
 
 3. Calculate the proportional, integral, and derivative terms for the PID regulator that steers the robot to the goal.
-   - The proportional term `e_P`. It is simply the current error `e_k`. `e_P `is multiplied by the proportional gain `self.kp` when computing _w_.
+   - The proportional term `e_P`. It is simply the current error `e_k`. `e_P` is multiplied by the proportional gain `self.kp` when computing _w_.
    - The integral term `e_I`. The integral needs to be approximated in discrete time using the total accumulated error `self.E_k`, the current error `e_k`, and the time step `dt`. `e_I` is multiplied by the integral gain `self.ki` when computing _w_, and is also saved as `self.E_k` for the next time step.
    - The derivative term `e_D`. The derivative needs to be approximated in discrete time using the current error `e_k`, the previous error `self.e_k_1`, and the the time step `dt`. `e_D` is multiplied by the derivative gain `self.kd` when computing _w_, and the current error `e_k` is saved as the previous error `self.e_k_1` for the next time step.
